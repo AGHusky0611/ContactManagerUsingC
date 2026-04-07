@@ -14,5 +14,7 @@ void displayContacts(Contact list[], int count);
 void changeContacts(Contact list[], int count);
 void deleteContact(Contact list[], int *count);
 void searchContact(Contact list[], int count);
+void saveContacts(Contact list[], int count, const char *filename);
+void loadContacts(Contact list[], int *count, const char *filename);
 
 #endif

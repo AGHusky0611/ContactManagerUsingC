@@ -4,9 +4,12 @@
 #include "ui.h"
 
 int main() {
+    const char *dataFile = "contacts.txt";
     Contact myContacts[MAX_CONTACTS];
     int contactCount = 0;
     int choice;
+
+    loadContacts(myContacts, &contactCount, dataFile);
 
     while (1) {
         displayHeader();
@@ -15,6 +18,7 @@ int main() {
         printf(" 3. Change Existing Contact\n"); // U is for CHANGE
         printf(" 4. Remove Contact\n"); // D is for REMOVE
         printf(" 5. Search Database\n");
+        printf(" 6. Save Contacts to File\n");
         printf(" 0. Exit Application\n");
         printDivider();
         printf("Selection: ");
@@ -45,7 +49,12 @@ int main() {
                 searchContact(myContacts, contactCount); 
                 pressToContinue();
                 break;
+            case 6:
+                saveContacts(myContacts, contactCount, dataFile);
+                pressToContinue();
+                break;
             case 0: 
+                saveContacts(myContacts, contactCount, dataFile);
                 displayFooter();
                 exit(0);
             default: 

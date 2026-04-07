@@ -87,3 +87,58 @@ void searchContact(Contact list[], int count) {
     }
     printf("\nContact not found.\n");
 }
+
+void saveContacts(Contact list[], int count, const char *filename) {
+    FILE *file = fopen(filename, "w");
+
+    if (file == NULL) {
+        printf("\nError: Could not save contacts to file.\n");
+        return;
+    }
+
+    for (int i = 0; i < count; i++) {
+        fprintf(file, "%s|%s|%s\n", list[i].name, list[i].phone, list[i].email);
+    }
+
+    fclose(file);
+    printf("\nContacts saved to %s successfully!\n", filename);
+}
+
+void loadContacts(Contact list[], int *count, const char *filename) {
+    char line[300];
+    FILE *file = fopen(filename, "r");
+
+    if (file == NULL) {
+        return;
+    }
+
+    *count = 0;
+    while (fgets(line, sizeof(line), file) != NULL && *count < MAX_CONTACTS) {
+        char *name;
+        char *phone;
+        char *email;
+
+        line[strcspn(line, "\r\n")] = '\0';
+
+        name = strtok(line, "|");
+        phone = strtok(NULL, "|");
+        email = strtok(NULL, "|");
+
+        if (name == NULL || phone == NULL || email == NULL) {
+            continue;
+        }
+
+        strncpy(list[*count].name, name, sizeof(list[*count].name) - 1);
+        list[*count].name[sizeof(list[*count].name) - 1] = '\0';
+
+        strncpy(list[*count].phone, phone, sizeof(list[*count].phone) - 1);
+        list[*count].phone[sizeof(list[*count].phone) - 1] = '\0';
+
+        strncpy(list[*count].email, email, sizeof(list[*count].email) - 1);
+        list[*count].email[sizeof(list[*count].email) - 1] = '\0';
+
+        (*count)++;
+    }
+
+    fclose(file);
+}
